@@ -1,15 +1,16 @@
 {
-  "name": "backend",
+  "name": "billflow",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon src/main.js",
+    "start":"node src/main.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "better-sqlite3": "^12.10.0",
     "cors": "^2.8.6",
@@ -19,6 +20,7 @@
     "pdfkit": "^0.18.0"
   },
   "devDependencies": {
+    "newman": "^6.2.2",
     "nodemon": "^3.1.14",
     "prettierrc": "^0.0.0-5"
   }
