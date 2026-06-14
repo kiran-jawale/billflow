@@ -1,0 +1,42 @@
+{
+  "id": "billflow-test-env",
+  "name": "BillFlow Test Environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string",
+      "enabled": true
+    },
+    {
+      "key": "customer_id",
+      "value": "1",
+      "type": "string",
+      "enabled": true
+    },
+    {
+      "key": "item_id",
+      "value": "1",
+      "type": "string",
+      "enabled": true
+    },
+    {
+      "key": "item_id_2",
+      "value": "2",
+      "type": "string",
+      "enabled": true
+    },
+    {
+      "key": "invoice_id",
+      "value": "1",
+      "type": "string",
+      "enabled": true
+    },
+    {
+      "key": "custom_rate_id",
+      "value": "1",
+      "type": "string",
+      "enabled": true
+    }
+  ]
+}
