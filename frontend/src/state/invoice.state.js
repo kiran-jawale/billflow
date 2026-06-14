@@ -1,47 +1,44 @@
-import { create } from "zustand"
-import { persist } from "zustand/middleware"
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 const useInvoiceStore = create(
   persist(
     (set) => ({
-      customer: null,
+      beingCreated: {
+        customer: null,
+        items: [],
+      },
 
-      items: [],
+      beingEdited: null,
 
-      setCustomer: (customer) =>
-        set({ customer }),
-
-      addItem: (item) =>
-        set((state) => ({
-          items: [...state.items, item]
-        })),
-
-      removeItem: (itemId) =>
-        set((state) => ({
-          items: state.items.filter(
-            (item) => item.item_id !== itemId
-          )
-        })),
-
-      updateItem: (itemId, updatedData) =>
-        set((state) => ({
-          items: state.items.map((item) =>
-            item.item_id === itemId
-              ? { ...item, ...updatedData }
-              : item
-          )
-        })),
-
-      clearInvoice: () =>
+      setBeingCreated: (data) =>
         set({
-          customer: null,
-          items: []
-        })
+          beingCreated: data,
+        }),
+
+      setBeingEdited: (data) =>
+        set({
+          beingEdited: data,
+        }),
+
+      clearBeingCreated: () =>
+        set({
+          beingCreated: {
+            customer: null,
+            items: [],
+          },
+        }),
+
+      clearBeingEdited: () =>
+        set({
+          beingEdited: null,
+        }),
     }),
+
     {
-      name: "invoice-storage"
+      name: "invoice-storage",
     }
   )
-)
+);
 
-export default useInvoiceStore
+export default useInvoiceStore;
